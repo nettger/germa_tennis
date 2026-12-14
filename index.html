@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GERMA — учебный сервис бронирования теннисных кортов в Москве">
+  <title>GERMA - теннисные корты Москвы</title>
+  <link rel="icon" href="assets/ball.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top">GERMA<span></span></a>
+      <a class="button outline" href="#bookings">Мои бронирования <span id="booking-count" class="count">0</span></a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow hero-label"><span class="dot"></span> МОСКВА · ТЕННИС</span>
+        <h1>Твой корт.<br>Твоя игра.</h1>
+        <p>Найди подходящий теннисный корт в Москве и выбери удобное время для игры.</p>
+        <a class="button primary" href="#courts">Выбрать корт <span aria-hidden="true"></span></a>
+      </div>
+      <span class="hero-caption">GERMA / TENNIS COURTS</span>
+    </section>
+    <section class="section" id="courts">
+      <div class="section-heading"><div><span class="eyebrow">КАТАЛОГ</span><h2>Найди свой корт</h2></div></div>
+      <form class="filters" id="filters" role="search">
+        <label class="search-field">Поиск<input id="search" type="search" placeholder="Название или метро"></label>
+        <label>Покрытие<select id="surface"><option value="">Все покрытия</option><option>Хард</option><option>Грунт</option></select></label>
+        <label>Тип корта<select id="kind"><option value="">Все типы</option><option>Открытый</option><option>Крытый</option></select></label>
+        <label>Сортировка<select id="sort"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+        <button type="reset" class="button outline reset">Сбросить</button>
+      </form>
+      <div class="catalog-meta"><span id="result-count" aria-live="polite"></span><span>Стоимость за 1 час</span></div>
+      <div id="catalog-status" class="status" role="status" hidden></div>
+      <div id="court-grid" class="court-grid"></div>
+    </section>
+    <section class="section" id="bookings">
+      <div class="section-heading"><div><span class="eyebrow">ЛИЧНЫЙ РАЗДЕЛ</span><h2>Мои бронирования</h2></div></div>
+      <p class="notice" id="booking-notice" role="status" hidden></p>
+      <div id="booking-list" class="booking-list"></div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="logo" href="#top">GERMA<span></span></a><a href="#top">Наверх ↑</a></div></footer>
+  <dialog id="booking-dialog" aria-labelledby="dialog-title">
+    <form id="booking-form" novalidate>
+      <div class="dialog-header"><div><span class="eyebrow">БРОНИРОВАНИЕ / 1 ЧАС</span><h2 id="dialog-title">Забронировать корт</h2></div><button class="close" type="button" id="close-dialog" aria-label="Закрыть">×</button></div>
+      <p id="dialog-court" class="dialog-court"></p>
+      <label>Дата игры<input type="date" id="date" required></label>
+      <fieldset><legend>Время (Москва)</legend><div id="slots" class="slots"></div><p id="slots-status" class="small-status" role="status"></p><button id="retry-slots" class="button outline" type="button" hidden>Повторить запрос</button></fieldset>
+      <div class="form-row"><label>Имя<input id="customer-name" maxlength="60" autocomplete="name" placeholder="Например, Анна" required></label><label>Телефон<input id="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+7 999 123-45-67" required></label></div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="dialog-bottom"><div><span>Итого за час</span><strong id="dialog-price"></strong></div><button type="submit" class="button primary" id="confirm-booking">Подтвердить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

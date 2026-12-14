@@ -1,0 +1,8 @@
+[
+  {"id":1,"name":"Корт в Лужниках","district":"ЦАО","metro":"Спортивная","surface":"Хард","kind":"Открытый","price":2200,"image":"court-1.jpg"},
+  {"id":2,"name":"Корт в Сокольниках","district":"ВАО","metro":"Сокольники","surface":"Грунт","kind":"Открытый","price":1800,"image":"court-2.jpg"},
+  {"id":3,"name":"Корт на Динамо","district":"САО","metro":"Динамо","surface":"Хард","kind":"Крытый","price":2600,"image":"court-3.jpg"},
+  {"id":4,"name":"Корт в Крылатском","district":"ЗАО","metro":"Крылатское","surface":"Грунт","kind":"Открытый","price":2000,"image":"court-4.jpg"},
+  {"id":5,"name":"Корт на Воробьёвых горах","district":"ЗАО","metro":"Воробьёвы горы","surface":"Хард","kind":"Открытый","price":2400,"image":"court-5.jpg"},
+  {"id":6,"name":"Корт в Чертаново","district":"ЮАО","metro":"Чертановская","surface":"Хард","kind":"Крытый","price":1600,"image":"court-6.jpg"}
+]
